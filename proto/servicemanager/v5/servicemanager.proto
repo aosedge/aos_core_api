@@ -211,7 +211,7 @@ message EnvVarStatus {
 
 message InstanceStatus {
     common.v2.InstanceIdent instance        = 1;
-    bool                    preinstalled    = 2;
+    bool                    persistent      = 2;
     string                  runtime_id      = 3;
     string                  manifest_digest = 4;
     repeated EnvVarStatus   env_vars        = 5;
