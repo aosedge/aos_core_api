@@ -24,7 +24,7 @@ message SMIncomingMessages {
         GetNodeConfigStatus     get_node_config_status     = 1;
         CheckNodeConfig         check_node_config          = 2;
         SetNodeConfig           set_node_config            = 3;
-        UpdateInstances         update_instances           = 4;
+        RunInstancesRequest     run_instances_request      = 4;
         SystemLogRequest        system_log_request         = 5;
         InstanceLogRequest      instance_log_request       = 6;
         InstanceCrashLogRequest instance_crash_log_request = 7;
@@ -50,6 +50,7 @@ message SMOutgoingMessages {
         InstantMonitoring     instant_monitoring      = 6;
         AverageMonitoring     average_monitoring      = 7;
         Alert                 alert                   = 8;
+        RunInstancesResponse  run_instances_response  = 9;
     }
 }
 
@@ -104,9 +105,8 @@ message InstanceInfo {
     MonitoringParameters    monitoring_parameters = 11;
 }
 
-message UpdateInstances {
-    repeated InstanceInfo start_instances           = 1;
-    repeated common.v2.InstanceIdent stop_instances = 2;
+message RunInstancesRequest {
+    repeated InstanceInfo instances = 1;
 }
 
 message SystemLogRequest {
@@ -217,6 +217,10 @@ message InstanceStatus {
     repeated EnvVarStatus   env_vars        = 5;
     string                  state           = 6;
     common.v2.ErrorInfo     error           = 7;
+}
+
+message RunInstancesResponse {
+    repeated InstanceStatus instances = 1;
 }
 
 message UpdateInstancesStatus {
