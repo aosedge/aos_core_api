@@ -219,6 +219,7 @@ message InstanceStatus {
     repeated EnvVarStatus   env_vars        = 5;
     string                  state           = 6;
     common.v2.ErrorInfo     error           = 7;
+    string                  node_id         = 8;
 }
 
 message RunInstancesResponse {
