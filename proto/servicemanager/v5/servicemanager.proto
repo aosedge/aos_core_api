@@ -21,15 +21,16 @@ service ProxyService {
 
 message SMIncomingMessages {
     oneof SMIncomingMessage {
-        GetNodeConfigStatus     get_node_config_status     = 1;
-        CheckNodeConfig         check_node_config          = 2;
-        SetNodeConfig           set_node_config            = 3;
-        RunInstancesRequest     run_instances_request      = 4;
-        SystemLogRequest        system_log_request         = 5;
-        InstanceLogRequest      instance_log_request       = 6;
-        InstanceCrashLogRequest instance_crash_log_request = 7;
-        GetAverageMonitoring    get_average_monitoring     = 8;
-        ConnectionStatus        connection_status          = 9;
+        GetNodeConfigStatus        get_node_config_status        = 1;
+        CheckNodeConfig            check_node_config             = 2;
+        SetNodeConfig              set_node_config               = 3;
+        RunInstancesRequest        run_instances_request         = 4;
+        SystemLogRequest           system_log_request            = 5;
+        InstanceLogRequest         instance_log_request          = 6;
+        InstanceCrashLogRequest    instance_crash_log_request    = 7;
+        GetAverageMonitoring       get_average_monitoring        = 8;
+        ConnectionStatus           connection_status             = 9;
+        OtherNodeInstancesStatuses other_node_instances_statuses = 10;
     }
 }
 
@@ -228,6 +229,10 @@ message UpdateInstancesStatus {
 }
 
 message NodeInstancesStatus {
+    repeated InstanceStatus instances = 1;
+}
+
+message OtherNodeInstancesStatuses {
     repeated InstanceStatus instances = 1;
 }
 
