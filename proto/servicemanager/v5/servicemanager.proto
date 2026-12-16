@@ -21,15 +21,17 @@ service ProxyService {
 
 message SMIncomingMessages {
     oneof SMIncomingMessage {
-        GetNodeConfigStatus     get_node_config_status     = 1;
-        CheckNodeConfig         check_node_config          = 2;
-        SetNodeConfig           set_node_config            = 3;
-        RunInstancesRequest     run_instances_request      = 4;
-        SystemLogRequest        system_log_request         = 5;
-        InstanceLogRequest      instance_log_request       = 6;
-        InstanceCrashLogRequest instance_crash_log_request = 7;
-        GetAverageMonitoring    get_average_monitoring     = 8;
-        ConnectionStatus        connection_status          = 9;
+        GetNodeConfigStatus        get_node_config_status        = 1;
+        CheckNodeConfig            check_node_config             = 2;
+        SetNodeConfig              set_node_config               = 3;
+        RunInstancesRequest        run_instances_request         = 4;
+        SystemLogRequest           system_log_request            = 5;
+        InstanceLogRequest         instance_log_request          = 6;
+        InstanceCrashLogRequest    instance_crash_log_request    = 7;
+        GetAverageMonitoring       get_average_monitoring        = 8;
+        ConnectionStatus           connection_status             = 9;
+        OtherNodeInstancesStatuses other_node_instances_statuses = 10;
+        InstanceStatus             instance_status               = 11;
     }
 }
 
@@ -44,13 +46,13 @@ message SMOutgoingMessages {
     oneof SMOutgoingMessage {
         SMInfo                sm_info                 = 1;
         NodeConfigStatus      node_config_status      = 2;
-        UpdateInstancesStatus update_instances_status = 3;
         NodeInstancesStatus   node_instances_status   = 4;
         LogData               log                     = 5;
         InstantMonitoring     instant_monitoring      = 6;
         AverageMonitoring     average_monitoring      = 7;
         Alert                 alert                   = 8;
         RunInstancesResponse  run_instances_response  = 9;
+        InstanceStatus        instance_status         = 10;
     }
 }
 
@@ -217,17 +219,18 @@ message InstanceStatus {
     repeated EnvVarStatus   env_vars        = 5;
     string                  state           = 6;
     common.v2.ErrorInfo     error           = 7;
+    string                  node_id         = 8;
 }
 
 message RunInstancesResponse {
     repeated InstanceStatus instances = 1;
 }
 
-message UpdateInstancesStatus {
+message NodeInstancesStatus {
     repeated InstanceStatus instances = 1;
 }
 
-message NodeInstancesStatus {
+message OtherNodeInstancesStatuses {
     repeated InstanceStatus instances = 1;
 }
 
